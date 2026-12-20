@@ -1,0 +1,8 @@
+{
+  "appId": "cu.entregas.repartidor",
+  "appName": "Entregas",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
