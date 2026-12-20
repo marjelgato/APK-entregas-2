@@ -91,6 +91,10 @@ ul.items{margin:0;padding-left:20px;font-size:17px;line-height:1.6}
 .note{font-size:14px;color:var(--choc);margin-top:10px;min-height:20px}
 .empty{font-size:16px;color:var(--muted);padding:12px 2px}
 .role{font-size:14px;color:var(--choc);font-weight:600;margin-bottom:4px}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:24px}
+.welcome .logo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 14px 8px;margin-bottom:18px;box-shadow:0 2px 0 var(--tan)}
+.welcome h1{font-size:28px;margin:4px 0 6px}
+.welcome .lead{margin:0}
 
 /* Listado por zona (mismo formato que el documento actual) */
 .docmeta{font-size:15px;line-height:1.6;margin-bottom:10px}
@@ -109,14 +113,39 @@ table.grid td.c{text-align:center}
 <div class="device">
 
   <header class="topbar">
-    <div class="brand">Entregas</div>
+    <div class="brand" id="brandName">Servicio de Entregas</div>
     <div class="sync off" id="syncState">Sin conexión</div>
   </header>
 
   <main>
 
+    <!-- 0. Pantalla de inicio -->
+    <section class="screen active" id="welcome">
+      <div class="welcome">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 240 160" width="200" height="133">
+            <rect x="34" y="50" width="66" height="50" rx="6" fill="#8B5A3B"/>
+            <path d="M34 68 H100" stroke="#D8BC9C" stroke-width="5"/>
+            <path d="M70 122 L112 122 L132 84 L170 84 L196 122" fill="none" stroke="#1E2F4D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M132 84 L144 60 L160 60" fill="none" stroke="#1E2F4D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M112 84 L118 66 L132 66" fill="none" stroke="#2D5A3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M156 22 L142 46 L156 46 L144 70" fill="none" stroke="#2D5A3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="70" cy="122" r="20" fill="#1E2F4D"/><circle cx="70" cy="122" r="7" fill="#F7F3EC"/>
+            <circle cx="196" cy="122" r="20" fill="#1E2F4D"/><circle cx="196" cy="122" r="7" fill="#F7F3EC"/>
+          </svg>
+        </div>
+        <h1 id="welcomeName">Servicio de Entregas</h1>
+        <p class="lead" id="welcomeTag">Entregas a domicilio</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" data-go="login">Soy repartidor</button>
+        <button class="btn ghost" data-go="adminLogin">Administrador o supervisor</button>
+      </div>
+    </section>
+
     <!-- 1. Inicio de sesión del repartidor -->
-    <section class="screen active" id="login">
+    <section class="screen" id="login">
+      <button class="back" data-go="welcome">Volver al inicio</button>
       <h1>Hola, repartidor</h1>
       <p class="lead">Escribe tu PIN de cuatro dígitos para entrar.</p>
       <div class="dots" id="dots"><span></span><span></span><span></span><span></span></div>
@@ -124,12 +153,12 @@ table.grid td.c{text-align:center}
       <div class="actions">
         <button class="btn primary" id="loginBtn" disabled>Entrar</button>
         <p class="small" style="text-align:center;margin-top:12px">PIN de prueba: 1234</p>
-        <button class="btn ghost" data-go="adminLogin">Acceso de administrador o supervisor</button>
       </div>
     </section>
 
     <!-- 2. Sincronización diaria -->
     <section class="screen" id="sync">
+      <button class="back" data-go="welcome">Cerrar sesión</button>
       <h1>Entregas de hoy</h1>
       <p class="lead">Domingo 20 de diciembre</p>
       <div class="block">
@@ -149,6 +178,7 @@ table.grid td.c{text-align:center}
 
     <!-- 3. Lista de la zona (repartidor) -->
     <section class="screen" id="list">
+      <button class="back" data-go="welcome">Cerrar sesión</button>
       <h1>Zona 3 · Centro</h1>
       <p class="small" id="listSummary" style="margin-bottom:12px"></p>
       <div class="chips">
@@ -222,13 +252,14 @@ table.grid td.c{text-align:center}
       <div class="actions">
         <button class="btn choc" id="sendBtn" disabled>Enviar pendientes</button>
         <button class="btn ghost" id="toggleNet">Simular conexión</button>
+        <button class="btn ghost" data-go="welcome">Cerrar sesión</button>
         <p class="small" style="text-align:center;margin-top:10px">Los cambios se envían solo cuando hay conexión.</p>
       </div>
     </section>
 
     <!-- 7. Acceso administrador / supervisor -->
     <section class="screen" id="adminLogin">
-      <button class="back" data-go="login">Volver</button>
+      <button class="back" data-go="welcome">Volver al inicio</button>
       <h1>Acceso al panel</h1>
       <p class="lead">Escribe la contraseña de tu rol.</p>
       <div class="block">
@@ -243,7 +274,7 @@ table.grid td.c{text-align:center}
 
     <!-- 8. Panel principal -->
     <section class="screen" id="admin">
-      <button class="back" data-go="login">Cerrar sesión</button>
+      <button class="back" data-go="welcome">Cerrar sesión</button>
       <div class="role" id="roleLabel"></div>
       <h1>Panel del día</h1>
       <p class="lead">Domingo 20 de diciembre</p>
@@ -327,6 +358,18 @@ table.grid td.c{text-align:center}
 // Solo se guardan los campos del listado: beneficiario, dirección,
 // contacto, entrega, observaciones y firma. No hay datos de cobro.
 // =====================================================================
+// =====================================================================
+// CONFIGURACIÓN DE MARCA Y ACCESO
+// Para personalizar la app para otro negocio, cambia solo estos valores.
+// =====================================================================
+const CONFIG = {
+  appName: 'Servicio de Entregas',
+  tagline: 'Entregas a domicilio',
+  courierPin: '1234',
+  adminPassword: 'admin',
+  supervisorPassword: 'super'
+};
+
 const DATA = [
   {n:1, name:'Ana Lourdes Díaz',   addr:'Calle 12 #315 e/ 3ra y 5ta, Vedado',      tel:'+53 5555 0101', items:['2 panes de agua','1 torta de chocolate'], status:'pend', obs:'',           sig:false},
   {n:2, name:'Reinaldo Gil',       addr:'Calle 23 #458 e/ 4 y 6, Vedado',          tel:'+53 5555 0102', items:['1 pan de dulce','4 galletas de maní'],     status:'pend', obs:'',           sig:false},
@@ -480,7 +523,7 @@ $('keypad').addEventListener('click', e => {
   paintPin();
 });
 $('loginBtn').addEventListener('click', () => {
-  if (pin === '1234'){ pin = ''; paintPin(); show('sync'); }
+  if (pin === CONFIG.courierPin){ pin = ''; paintPin(); show('sync'); }
   else { toast('PIN incorrecto. Inténtalo de nuevo.'); pin = ''; paintPin(); }
 });
 
@@ -629,11 +672,11 @@ $('sendBtn').addEventListener('click', () => {
 // =====================================================================
 $('adminLoginBtn').addEventListener('click', () => {
   const pass = $('adminPass').value;
-  if (pass === 'admin'){
+  if (pass === CONFIG.adminPassword){
     role = 'admin';
     allowed = ALL_IDS;
     $('roleLabel').textContent = 'Administrador · todas las zonas';
-  } else if (pass === 'super'){
+  } else if (pass === CONFIG.supervisorPassword){
     role = 'supervisor';
     allowed = [2, 3];
     $('roleLabel').textContent = 'Supervisor · Zonas 2 y 3';
@@ -850,6 +893,10 @@ $('copyBtn').addEventListener('click', () => {
 // Navegación
 // =====================================================================
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+$('brandName').textContent = CONFIG.appName;
+$('welcomeName').textContent = CONFIG.appName;
+$('welcomeTag').textContent = CONFIG.tagline;
+document.title = CONFIG.appName;
 paintPin();
 </script>
 </body>
