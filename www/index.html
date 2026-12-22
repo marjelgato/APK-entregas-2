@@ -3,127 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Entregas · Prototipo</title>
+<title>Servicio de Entregas</title>
 <style>
-:root{
-  --navy:#1E2F4D;
-  --forest:#2D5A3E;
-  --choc:#8B5A3B;
-  --tan:#D8BC9C;
-  --paper:#F7F3EC;
-  --ink:#1B2230;
-  --muted:#5E5A52;
-  --line:#DCD2C4;
-  --brick:#9A3A2C;
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
+:root{--navy:#1E2F4D;--forest:#2D5A3E;--choc:#8B5A3B;--tan:#D8BC9C;--paper:#F7F3EC;--ink:#1B2230;--muted:#5E5A52;--line:#DCD2C4;--brick:#9A3A2C;--serif:Georgia,"Iowan Old Style",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#E4DCCF;font-family:var(--sans);color:var(--ink);-webkit-tap-highlight-color:transparent}
-.device{max-width:420px;min-height:100vh;margin:0 auto;background:var(--paper);display:flex;flex-direction:column;position:relative}
+.device{max-width:480px;min-height:100vh;margin:0 auto;background:var(--paper);display:flex;flex-direction:column}
 .topbar{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-family:var(--serif);font-size:21px}
-.sync{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
-.sync.ok{background:var(--forest)}
-.sync.off{background:var(--choc)}
+.brand{font-family:var(--serif);font-size:19px}
+.estado{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+.estado.ok{background:var(--forest)}.estado.off{background:var(--choc)}
 main{flex:1;display:flex;flex-direction:column}
-.screen{display:none;flex:1;flex-direction:column;padding:18px 18px 28px}
+.screen{display:none;flex:1;flex-direction:column;padding:16px 18px 28px}
 .screen.active{display:flex}
-h1{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;color:var(--navy);margin:6px 0 8px}
-h2{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--navy);margin:18px 0 8px}
-.lead{font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+h1{font-family:var(--serif);font-size:24px;color:var(--navy);margin:6px 0 8px;line-height:1.2}
+h2{font-family:var(--serif);font-size:18px;color:var(--navy);margin:16px 0 8px}
+.lead{font-size:16px;color:var(--muted);line-height:1.5;margin:0 0 14px}
 .small{font-size:14px;color:var(--muted);line-height:1.45}
 .back{align-self:flex-start;background:none;border:0;color:var(--choc);font:inherit;font-size:16px;padding:8px 0;cursor:pointer;min-height:44px}
-.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:18px;font-weight:600;padding:0 18px;cursor:pointer;margin-top:12px}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:600;padding:0 16px;cursor:pointer;margin-top:10px}
 .btn.primary{background:var(--navy);color:#fff}
 .btn.forest{background:var(--forest);color:#fff}
 .btn.choc{background:var(--choc);color:#fff}
 .btn.ghost{background:transparent;color:var(--choc);border:2px solid var(--tan)}
-.btn:disabled{opacity:.4;cursor:default}
-.actions{margin-top:auto;padding-top:14px}
-.block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.label{font-size:14px;color:var(--muted);margin-bottom:4px}
-.value{font-size:18px;line-height:1.4}
+.btn:disabled{opacity:.4}
+.actions{margin-top:auto;padding-top:12px}
+.block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.label{font-size:13px;color:var(--muted);margin-bottom:3px}
+.value{font-size:17px;line-height:1.4}
 .value a{color:var(--navy);font-weight:600}
-.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #EEE7DC;font-size:16px}
-.row:last-child{border-bottom:0}
-.row span:first-child{color:var(--muted)}
-.row b{text-align:right}
-ul.items{margin:0;padding-left:20px;font-size:17px;line-height:1.6}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;color:#fff;margin-top:6px}
-.pill.pend{background:var(--choc)}
-.pill.done{background:var(--forest)}
-.pill.inc{background:var(--brick)}
-.chips{display:flex;gap:8px;margin:6px 0 14px}
-.chip{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);padding:0 6px}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:17px;background:#fff;margin-top:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff;margin-right:4px}
+.pill.pend{background:var(--choc)}.pill.done{background:var(--forest)}.pill.inc{background:var(--brick)}.pill.canc{background:#6b6b6b}
+.pill.ped{background:var(--navy)}.pill.eve{background:#7a5c99}
+.grupo{font-family:var(--serif);font-size:17px;color:var(--navy);margin:16px 0 6px;border-bottom:2px solid var(--navy);padding-bottom:3px}
+.card{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.card .num{min-width:34px;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--navy)}
+.card .nom{font-size:16px;font-weight:600}
+.card .dir{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.35}
+.chips{display:flex;gap:8px;margin:4px 0 10px}
+.chip{flex:1;min-height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;padding:0 6px}
 .chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
-.card{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
-.card .num{min-width:40px;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);line-height:1}
-.card .name{font-size:17px;font-weight:600}
-.card .addr{font-size:15px;color:var(--muted);margin-top:3px;line-height:1.35}
-.zbtn{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;margin-bottom:10px}
-.zone-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.zone-head b{font-size:17px;color:var(--navy)}
-.bar{height:14px;background:#E6DDCF;border-radius:999px;overflow:hidden;margin:10px 0 4px}
-.bar span{display:block;height:100%;width:0;background:var(--forest);transition:width .4s}
-.cause-row{margin-bottom:12px}
-.cause-row .top{display:flex;justify-content:space-between;font-size:16px}
-.inc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.key{min-height:68px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:26px;cursor:pointer;color:var(--ink)}
-.key.fn{font-size:18px;color:var(--muted)}
-.dots{display:flex;gap:14px;justify-content:center;margin:24px 0 4px}
-.dots span{width:18px;height:18px;border-radius:50%;border:2px solid var(--navy)}
-.dots span.f{background:var(--navy)}
-.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:18px;margin-top:6px;background:#fff}
-.sig{width:100%;height:52vh;min-height:280px;background:#fff;border:2px dashed var(--tan);border-radius:14px;touch-action:none;display:block}
-.sheet{display:none;margin-top:8px}
-.sheet.open{display:block}
-.radio{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:17px;cursor:pointer}
-.radio input{width:22px;height:22px;accent-color:var(--navy)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.stats.two{grid-template-columns:1fr 1fr}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
-.stat b{display:block;font-family:var(--serif);font-size:28px;color:var(--navy)}
-.stat span{font-size:13px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;z-index:5}
+.radio{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:16px;cursor:pointer}
+.radio input{width:20px;height:20px;accent-color:var(--navy)}
+.sheet{display:none;margin-top:6px}.sheet.open{display:block}
+.sig{width:100%;height:50vh;min-height:260px;background:#fff;border:2px dashed var(--tan);border-radius:14px;touch-action:none;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:24px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.aviso{background:#FFF6E0;border:1px solid #E7C98A;color:#6B4B12;border-radius:12px;padding:12px;font-size:15px;line-height:1.4;margin-bottom:10px}
+.error{color:var(--brick);font-size:15px;margin-top:8px;min-height:20px}
+.empty{font-size:15px;color:var(--muted);padding:10px 2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;pointer-events:none;max-width:92%;text-align:center;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.note{font-size:14px;color:var(--choc);margin-top:10px;min-height:20px}
-.empty{font-size:16px;color:var(--muted);padding:12px 2px}
-.role{font-size:14px;color:var(--choc);font-weight:600;margin-bottom:4px}
-.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:24px}
-.welcome .logo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 14px 8px;margin-bottom:18px;box-shadow:0 2px 0 var(--tan)}
-.welcome h1{font-size:28px;margin:4px 0 6px}
-.welcome .lead{margin:0}
-
-/* Listado por zona (mismo formato que el documento actual) */
-.docmeta{font-size:15px;line-height:1.6;margin-bottom:10px}
-.totals{font-size:14px;font-weight:600;border-top:2px solid var(--navy);border-bottom:1px solid var(--navy);padding:8px 2px;margin-bottom:10px;color:var(--ink)}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
-table.grid{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
-table.grid th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 7px;vertical-align:bottom;font-size:13px}
-table.grid td{padding:8px 7px;border-top:1px solid var(--line);vertical-align:top;line-height:1.35}
-table.grid tbody tr{cursor:pointer}
-table.grid tbody tr:nth-child(even){background:#F3EFE8}
-table.grid tbody tr:active{background:#E8DFD2}
-table.grid td.c{text-align:center}
+table.grid{border-collapse:collapse;width:100%;font-size:13px}
+table.grid th,table.grid td{border-top:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+table.grid th{background:var(--navy);color:#fff}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 12px 6px;margin-bottom:16px;box-shadow:0 2px 0 var(--tan)}
 </style>
 </head>
 <body>
 <div class="device">
-
   <header class="topbar">
     <div class="brand" id="brandName">Servicio de Entregas</div>
-    <div class="sync off" id="syncState">Sin conexión</div>
+    <div class="estado off" id="estadoRed">Sin conexión</div>
   </header>
 
   <main>
 
-    <!-- 0. Pantalla de inicio -->
+    <!-- Inicio -->
     <section class="screen active" id="welcome">
       <div class="welcome">
         <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 240 160" width="200" height="133">
+          <svg viewBox="0 0 240 160" width="190" height="127">
             <rect x="34" y="50" width="66" height="50" rx="6" fill="#8B5A3B"/>
             <path d="M34 68 H100" stroke="#D8BC9C" stroke-width="5"/>
             <path d="M70 122 L112 122 L132 84 L170 84 L196 122" fill="none" stroke="#1E2F4D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -143,761 +97,696 @@ table.grid td.c{text-align:center}
       </div>
     </section>
 
-    <!-- 1. Inicio de sesión del repartidor -->
+    <!-- Acceso (repartidor, administrador o supervisor) -->
     <section class="screen" id="login">
       <button class="back" data-go="welcome">Volver al inicio</button>
-      <h1>Hola, repartidor</h1>
-      <p class="lead">Escribe tu PIN de cuatro dígitos para entrar.</p>
-      <div class="dots" id="dots"><span></span><span></span><span></span><span></span></div>
-      <div class="keypad" id="keypad"></div>
-      <div class="actions">
-        <button class="btn primary" id="loginBtn" disabled>Entrar</button>
-        <p class="small" style="text-align:center;margin-top:12px">PIN de prueba: 1234</p>
-      </div>
-    </section>
-
-    <!-- 2. Sincronización diaria -->
-    <section class="screen" id="sync">
-      <button class="back" data-go="welcome">Cerrar sesión</button>
-      <h1>Entregas de hoy</h1>
-      <p class="lead">Domingo 20 de diciembre</p>
+      <h1>Iniciar sesión</h1>
+      <p class="lead" id="loginTexto">Escribe tu usuario y tu PIN.</p>
       <div class="block">
-        <div class="label">Zona asignada</div>
-        <div class="value">Zona 3 · Centro</div>
-        <div class="label" style="margin-top:12px">Entregas asignadas</div>
-        <div class="value" id="countAssigned">8</div>
+        <label class="label" for="loginUsuario">Usuario</label>
+        <input id="loginUsuario" class="field" autocapitalize="characters" autocomplete="username">
+        <label class="label" for="loginSecreto" style="margin-top:12px;display:block">Contraseña o PIN</label>
+        <input id="loginSecreto" class="field" type="password" autocomplete="current-password">
       </div>
-      <p class="small">Descarga la lista una vez al día con conexión. Después puedes trabajar sin internet.</p>
-      <div class="bar"><span id="syncFill"></span></div>
-      <p class="note" id="syncNote"></p>
       <div class="actions">
-        <button class="btn primary" id="downloadBtn">Descargar entregas de hoy</button>
-        <button class="btn ghost" id="goListBtn" style="display:none">Ver entregas</button>
+        <button class="btn primary" id="loginBtn">Entrar</button>
+        <div class="error" id="loginError"></div>
       </div>
     </section>
 
-    <!-- 3. Lista de la zona (repartidor) -->
+    <!-- Repartidor: descarga -->
+    <section class="screen" id="sync">
+      <button class="back" id="syncLogout">Cerrar sesión</button>
+      <h1>Entregas del día</h1>
+      <p class="lead" id="syncHola"></p>
+      <div class="block">
+        <div class="label">Fecha a descargar</div>
+        <input id="syncFecha" class="field" type="date">
+        <div class="label" style="margin-top:10px">Zona asignada</div>
+        <div class="value" id="syncZona"></div>
+      </div>
+      <div id="syncAviso"></div>
+      <p class="small" id="syncInfo"></p>
+      <div class="actions">
+        <button class="btn primary" id="descargarBtn">Descargar entregas</button>
+        <button class="btn ghost" id="irListaBtn">Ver entregas descargadas</button>
+        <div class="error" id="syncError"></div>
+      </div>
+    </section>
+
+    <!-- Repartidor: listado -->
     <section class="screen" id="list">
-      <button class="back" data-go="welcome">Cerrar sesión</button>
-      <h1>Zona 3 · Centro</h1>
-      <p class="small" id="listSummary" style="margin-bottom:12px"></p>
+      <button class="back" id="listLogout">Cerrar sesión</button>
+      <h1>Entregas</h1>
+      <p class="small" id="listResumen"></p>
       <div class="chips">
-        <button class="chip on" data-filter="all">Todas</button>
-        <button class="chip" data-filter="pend">Pendientes</button>
+        <button class="chip on" data-filtro="todas">Todas</button>
+        <button class="chip" data-filtro="pend">Pendientes</button>
       </div>
       <div id="listCards"></div>
       <div class="actions">
-        <button class="btn ghost" data-go="summary">Resumen del día</button>
+        <button class="btn ghost" data-go="resumen">Resumen y envío</button>
       </div>
     </section>
 
-    <!-- 4. Detalle de la entrega (repartidor) -->
+    <!-- Repartidor: detalle -->
     <section class="screen" id="detail">
       <button class="back" data-go="list">Volver a la lista</button>
-      <div class="small" id="detailNum"></div>
-      <h1 id="detailName"></h1>
-      <div class="block">
-        <div class="label">Dirección</div>
-        <div class="value" id="detailAddr"></div>
-      </div>
-      <div class="block">
-        <div class="label">Contacto</div>
-        <div class="value"><a id="detailTel" href="#">llamar</a></div>
-      </div>
-      <div class="block">
-        <div class="label">Entrega</div>
-        <div class="value" id="detailItems"></div>
-      </div>
+      <div class="small" id="detNum"></div>
+      <h1 id="detName"></h1>
+      <div class="block"><div class="label">Dirección</div><div class="value" id="detDir"></div></div>
+      <div class="block"><div class="label">Contacto</div><div class="value" id="detTel"></div></div>
+      <div class="block"><div class="label">Entrega</div><div class="value" id="detItems"></div></div>
+      <div class="block" id="detObsBox"><div class="label">Observaciones</div><div class="value" id="detObs"></div></div>
       <div class="actions">
-        <button class="btn forest" id="deliverBtn">Entregado, pedir firma</button>
-        <button class="btn ghost" id="notDeliveredBtn">No entregado</button>
-        <div class="sheet" id="reasonSheet">
-          <p class="label" style="margin-top:12px">Observación</p>
-          <label class="radio"><input type="radio" name="reason" value="Cerrado"> Cerrado</label>
-          <label class="radio"><input type="radio" name="reason" value="No estaba"> No estaba</label>
-          <label class="radio"><input type="radio" name="reason" value="Dirección incorrecta"> Dirección incorrecta</label>
-          <label class="radio"><input type="radio" name="reason" value="Otro"> Otro</label>
-          <button class="btn primary" id="confirmReason">Guardar observación</button>
+        <button class="btn forest" id="entregarBtn">Entregado, pedir firma</button>
+        <button class="btn ghost" id="noEntregadoBtn">No entregado</button>
+        <div class="sheet" id="motivoBox">
+          <p class="label" style="margin-top:10px">Motivo</p>
+          <label class="radio"><input type="radio" name="motivo" value="Cerrado"> Cerrado</label>
+          <label class="radio"><input type="radio" name="motivo" value="No estaba"> No estaba</label>
+          <label class="radio"><input type="radio" name="motivo" value="Dirección incorrecta"> Dirección incorrecta</label>
+          <label class="radio"><input type="radio" name="motivo" value="Otro"> Otro</label>
+          <input id="motivoOtro" class="field" placeholder="Describe el motivo (obligatorio si es Otro)">
+          <button class="btn primary" id="guardarMotivo">Guardar incidencia</button>
         </div>
+        <div class="error" id="detError"></div>
       </div>
     </section>
 
-    <!-- 5. Firma de recibido -->
+    <!-- Repartidor: firma -->
     <section class="screen" id="sign">
       <button class="back" data-go="detail">Volver a la entrega</button>
       <h1>Firma de quien recibe</h1>
-      <p class="small" id="signFor" style="margin-bottom:10px"></p>
+      <p class="small" id="signFor" style="margin-bottom:8px"></p>
       <canvas class="sig" id="sigCanvas"></canvas>
       <div class="actions">
-        <button class="btn primary" id="confirmSig">Confirmar firma</button>
-        <button class="btn ghost" id="clearSig">Borrar</button>
+        <button class="btn primary" id="confirmarFirma">Confirmar entrega</button>
+        <button class="btn ghost" id="borrarFirma">Borrar firma</button>
       </div>
     </section>
 
-    <!-- 6. Resumen del día (repartidor) -->
-    <section class="screen" id="summary">
+    <!-- Repartidor: resumen y envío -->
+    <section class="screen" id="resumen">
       <button class="back" data-go="list">Volver a la lista</button>
-      <h1>Resumen del día</h1>
+      <h1>Resumen y envío</h1>
       <div class="stats">
-        <div class="stat"><b id="stDone">0</b><span>Entregadas</span></div>
+        <div class="stat"><b id="stHechas">0</b><span>Entregadas</span></div>
         <div class="stat"><b id="stPend">0</b><span>Pendientes</span></div>
         <div class="stat"><b id="stInc">0</b><span>Incidencias</span></div>
       </div>
-      <div class="bar"><span id="progressFill"></span></div>
-      <p class="small" id="progressText" style="margin-bottom:16px"></p>
       <div class="block">
-        <div class="label">Cambios guardados en el teléfono</div>
-        <div class="value" id="pendingText"></div>
+        <div class="label">Cambios sin enviar</div>
+        <div class="value" id="colaTexto"></div>
       </div>
+      <div id="resultadoEnvio"></div>
       <div class="actions">
-        <button class="btn choc" id="sendBtn" disabled>Enviar pendientes</button>
-        <button class="btn ghost" id="toggleNet">Simular conexión</button>
-        <button class="btn ghost" data-go="welcome">Cerrar sesión</button>
-        <p class="small" style="text-align:center;margin-top:10px">Los cambios se envían solo cuando hay conexión.</p>
+        <button class="btn choc" id="enviarBtn">Enviar cambios</button>
+        <div class="error" id="enviarError"></div>
       </div>
     </section>
 
-    <!-- 7. Acceso administrador / supervisor -->
+    <!-- Administrador / supervisor: acceso -->
     <section class="screen" id="adminLogin">
       <button class="back" data-go="welcome">Volver al inicio</button>
       <h1>Acceso al panel</h1>
-      <p class="lead">Escribe la contraseña de tu rol.</p>
+      <p class="lead">Escribe tu usuario y contraseña.</p>
       <div class="block">
-        <label class="label" for="adminPass">Contraseña</label>
-        <input id="adminPass" type="password" class="field">
+        <label class="label" for="admUsuario">Usuario</label>
+        <input id="admUsuario" class="field" autocomplete="username">
+        <label class="label" for="admSecreto" style="margin-top:12px;display:block">Contraseña</label>
+        <input id="admSecreto" class="field" type="password" autocomplete="current-password">
       </div>
       <div class="actions">
-        <button class="btn primary" id="adminLoginBtn">Entrar al panel</button>
-        <p class="small" style="text-align:center;margin-top:12px">Prueba · administrador: admin · supervisor: super</p>
+        <button class="btn primary" id="admEntrarBtn">Entrar al panel</button>
+        <div class="error" id="admError"></div>
       </div>
     </section>
 
-    <!-- 8. Panel principal -->
+    <!-- Panel administrador / supervisor -->
     <section class="screen" id="admin">
-      <button class="back" data-go="welcome">Cerrar sesión</button>
-      <div class="role" id="roleLabel"></div>
+      <button class="back" id="admLogout">Cerrar sesión</button>
+      <div class="small" id="admRol"></div>
       <h1>Panel del día</h1>
-      <p class="lead">Domingo 20 de diciembre</p>
-
-      <input id="adminSearch" class="field" type="search" placeholder="Buscar por beneficiario, dirección, contacto o pedido">
-      <div id="searchResults" style="margin-top:10px"></div>
-
-      <div id="panelBody">
-        <div class="stats">
-          <div class="stat"><b id="aTotal">0</b><span>Asignadas</span></div>
-          <div class="stat"><b id="aDone">0</b><span>Entregadas</span></div>
-          <div class="stat"><b id="aPend">0</b><span>Pendientes</span></div>
-        </div>
-        <div class="stats two">
-          <div class="stat"><b id="aInc">0</b><span>Incidencias</span></div>
-          <div class="stat"><b id="aPct">0%</b><span>Entregas cerradas</span></div>
-        </div>
-
-        <h2>Zonas</h2>
-        <div id="zoneList"></div>
-
-        <h2>Causas de no entrega</h2>
-        <div class="block" id="causes"></div>
-
-        <h2>Incidencias</h2>
-        <div id="incList"></div>
-
-        <div class="actions">
-          <button class="btn ghost" id="aExport">Exportar listado a Excel</button>
-          <p class="small" id="aExportNote" style="text-align:center;margin-top:8px"></p>
+      <div class="block">
+        <div class="label">Fecha</div>
+        <div style="display:flex;gap:8px">
+          <input id="admFecha" class="field" type="date" style="margin-top:0">
+          <button class="btn primary" id="admCargarBtn" style="margin-top:0;width:auto;padding:0 18px">Cargar</button>
         </div>
       </div>
+      <div class="stats">
+        <div class="stat"><b id="aTotal">0</b><span>Total</span></div>
+        <div class="stat"><b id="aHechas">0</b><span>Entregadas</span></div>
+        <div class="stat"><b id="aPend">0</b><span>Pendientes</span></div>
+      </div>
+      <div class="block" style="padding:10px"><div class="label" id="aInc"></div></div>
+      <input id="admBuscar" class="field" type="search" placeholder="Buscar por nombre, dirección, contacto o pedido">
+      <div id="admLista" style="margin-top:8px"></div>
+      <div class="error" id="admGlobalError"></div>
     </section>
 
-    <!-- 9. Listado de una zona (mismo formato que el documento actual) -->
-    <section class="screen" id="zoneView">
+    <!-- Expediente (administrador / supervisor) -->
+    <section class="screen" id="expediente">
       <button class="back" data-go="admin">Volver al panel</button>
-      <h1 id="zvTitle"></h1>
-      <div class="docmeta" id="zvMeta"></div>
-      <div class="totals" id="zvTotals"></div>
-      <div class="chips">
-        <button class="chip on" data-tab="all" id="tabAll">Todas</button>
-        <button class="chip" data-tab="pend" id="tabPend">Pendientes</button>
-        <button class="chip" data-tab="done" id="tabDone">Entregadas</button>
-        <button class="chip" data-tab="inc" id="tabInc">Incidencias</button>
+      <div class="small" id="expDoc"></div>
+      <h1 id="expName"></h1>
+      <div id="expBody"></div>
+      <div class="block" id="expCancelBox" style="display:none">
+        <div class="label">Cancelar entrega (solo administrador)</div>
+        <textarea id="expMotivo" class="field" rows="2" placeholder="Motivo de la cancelación (obligatorio)"></textarea>
+        <button class="btn choc" id="expCancelarBtn">Cancelar entrega</button>
       </div>
-      <div class="tablewrap">
-        <table class="grid">
-          <thead>
-            <tr>
-              <th>#</th><th>Beneficiario</th><th>Dirección</th><th>Contacto</th>
-              <th>Entrega</th><th>Observaciones</th><th>Firma de quien recibe</th>
-            </tr>
-          </thead>
-          <tbody id="zvRows"></tbody>
-        </table>
-      </div>
-      <p class="small" style="margin-top:8px">Toca una fila para ver el expediente de la entrega.</p>
-    </section>
-
-    <!-- 10. Expediente de una entrega -->
-    <section class="screen" id="adminDetail">
-      <button class="back" id="adminBack" data-go="admin">Volver al panel</button>
-      <div class="small" id="adDoc"></div>
-      <h1 id="adName"></h1>
-      <div id="adBody"></div>
-      <div class="actions">
-        <button class="btn primary" id="copyBtn">Copiar datos para reclamación</button>
-        <p class="small" id="copyNote" style="text-align:center;margin-top:8px"></p>
-      </div>
+      <div class="error" id="expError"></div>
     </section>
 
   </main>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 // =====================================================================
-// Datos de prueba
-// Solo se guardan los campos del listado: beneficiario, dirección,
-// contacto, entrega, observaciones y firma. No hay datos de cobro.
-// =====================================================================
-// =====================================================================
-// CONFIGURACIÓN DE MARCA Y ACCESO
-// Para personalizar la app para otro negocio, cambia solo estos valores.
+// CONFIGURACIÓN
+// Para otro negocio, cambia el nombre, el eslogan y la dirección del servidor.
 // =====================================================================
 const CONFIG = {
   appName: 'Servicio de Entregas',
   tagline: 'Entregas a domicilio',
-  courierPin: '1234',
-  adminPassword: 'admin',
-  supervisorPassword: 'super'
+  API_URL: 'https://script.google.com/macros/s/AKfycbwu-dPvJOfhpYIGnCjAjjEnj5mupz35lKkv1wEDhON_AQchiFMOPyI_3Q8Uq-elKPiV/exec'
 };
 
-const DATA = [
-  {n:1, name:'Ana Lourdes Díaz',   addr:'Calle 12 #315 e/ 3ra y 5ta, Vedado',      tel:'+53 5555 0101', items:['2 panes de agua','1 torta de chocolate'], status:'pend', obs:'',           sig:false},
-  {n:2, name:'Reinaldo Gil',       addr:'Calle 23 #458 e/ 4 y 6, Vedado',          tel:'+53 5555 0102', items:['1 pan de dulce','4 galletas de maní'],     status:'pend', obs:'',           sig:false},
-  {n:3, name:'Mayra Fonseca',      addr:'Calle 17 #204 e/ 2 y 4, Vedado',          tel:'+53 5555 0103', items:['3 dulces de guayaba','1 pan de agua'],     status:'done', obs:'',           sig:true},
-  {n:4, name:'Jorge Batista',      addr:'Calle L #560 e/ 19 y 21, Vedado',         tel:'+53 5555 0104', items:['1 tarta de frutas'],                       status:'pend', obs:'',           sig:false},
-  {n:5, name:'Yanet Rodríguez',    addr:'Calle 10 #117 e/ 1ra y 3ra, Miramar',     tel:'+53 5555 0105', items:['2 cajas de dulcería surtida'],             status:'inc',  obs:'No estaba',  sig:false},
-  {n:6, name:'Osvaldo Ruiz',       addr:'Calle 26 #1302 e/ 13 y 15, Nuevo Vedado', tel:'+53 5555 0106', items:['6 panes de agua','1 bizcocho'],            status:'pend', obs:'',           sig:false},
-  {n:7, name:'Lisbet Carmona',     addr:'Calle 8 #402 e/ 4 y 6, Miramar',          tel:'+53 5555 0107', items:['1 torta de vainilla'],                     status:'done', obs:'',           sig:true},
-  {n:8, name:'Dunia Vega',         addr:'Calle 21 #307 e/ 3 y 5, Vedado',          tel:'+53 5555 0108', items:['2 panes de agua','2 dulces de leche'],     status:'pend', obs:'',           sig:false}
-];
+// =====================================================================
+// Estado y almacenamiento local (sobrevive al cierre de la app)
+// =====================================================================
+const S = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+  del(k) { localStorage.removeItem(k); }
+};
+let sesion = S.get('sesion');     // {token, usuario, nombre, rol, zonas, expira}
+let datos = S.get('datos');       // {fecha, pedidos[], productos[], zonas, arrastradas}
+let cola = S.get('cola') || [];   // cambios pendientes de enviar
+let filtro = 'todas';
+let actual = null;                // pedido abierto
+let admFecha = null;
 
-const NAMES = ['Ana Lourdes Díaz','Reinaldo Gil','Mayra Fonseca','Jorge Batista','Yanet Rodríguez','Osvaldo Ruiz','Lisbet Carmona','Dunia Vega','Yoandris Peña','Marisleydis Ortiz','Ariel Blanco','Tamara Sosa','Hilda Machado','Rafael Quintana','Glenda Torres','Lázaro Pérez'];
-const PRODS = [['2 panes de agua'],['1 torta de chocolate'],['3 dulces de guayaba','1 pan de agua'],['2 cajas de dulcería surtida'],['1 bizcocho','6 panes de agua'],['1 tarta de frutas'],['4 galletas de maní']];
-const BARRIOS = {1:'Playa',2:'Cerro',4:'Habana Vieja',5:'Miramar',6:'Nuevo Vedado',7:'Playa Este',8:'Marianao'};
-
-// Zonas. La zona 3 se toma de DATA.
-const ZONES = [
-  {id:1, name:'Zona 1 · Playa',        rep:'Yoel',       assigned:14, done:11, incRaw:['Cerrado','No estaba']},
-  {id:2, name:'Zona 2 · Cerro',        rep:'Maikel',     assigned:10, done:8,  incRaw:['Dirección incorrecta']},
-  {id:3, name:'Zona 3 · Centro',       rep:'Dayron',     live:true},
-  {id:4, name:'Zona 4 · Habana Vieja', rep:'Leandro',    assigned:16, done:13, incRaw:['Cerrado','Otro']},
-  {id:5, name:'Zona 5 · Miramar',      rep:'Rolando',    assigned:9,  done:9,  incRaw:[]},
-  {id:6, name:'Zona 6 · Nuevo Vedado', rep:'Alina',      assigned:12, done:6,  incRaw:['No estaba','Cerrado','Cerrado']},
-  {id:7, name:'Zona 7 · Playa Este',   rep:'Yudisleydi', assigned:7,  done:5,  incRaw:['Dirección incorrecta']},
-  {id:8, name:'Zona 8 · Marianao',     rep:'Osmany',     assigned:11, done:9,  incRaw:['Otro']}
-];
-const REASONS = ['Cerrado','No estaba','Dirección incorrecta','Otro'];
-const ALL_IDS = [1,2,3,4,5,6,7,8];
-const LABEL = {pend:'Pendiente', done:'Entregada', inc:'Incidencia'};
-
-// Entregas simuladas para las zonas que no son la del repartidor
-function telOf(zid, i){ return '+53 5' + zid + '55 ' + String(1000 + i).slice(1); }
-function mockZone(z){
-  const out = [];
-  for (let i = 0; i < z.assigned; i++){
-    const status = i < z.done ? 'done' : (i < z.done + z.incRaw.length ? 'inc' : 'pend');
-    out.push({
-      pedido: 'PED-' + z.id + String(100 + i),
-      n: i + 1,
-      name: NAMES[(i*5 + z.id) % NAMES.length],
-      tel: telOf(z.id, i),
-      addr: `Calle ${10 + i*4} #${100 + i*13} e/ ${(i%8)+1} y ${(i%8)+3}, ${BARRIOS[z.id]}`,
-      items: PRODS[(i + z.id) % PRODS.length],
-      status,
-      obs: status === 'inc' ? z.incRaw[i - z.done] : '',
-      sig: status === 'done'
-    });
-  }
-  return out;
-}
-const MOCK = {};
-ZONES.forEach(z => { if (!z.live) MOCK[z.id] = mockZone(z); });
-
-// Entregas de una zona
-function entriesOf(z){
-  if (z.live){
-    return DATA.map(d => ({
-      pedido: 'PED-3' + String(100 + d.n), n: d.n,
-      name: d.name, tel: d.tel, addr: d.addr, items: d.items,
-      status: d.status, obs: d.obs || '', sig: !!d.sig
-    }));
-  }
-  return MOCK[z.id];
-}
-
-// Estado de cada zona (se recalcula al abrir)
-function zonesNow(){
-  return ZONES.map(z => {
-    const entries = entriesOf(z);
-    return {
-      ...z,
-      entries,
-      assigned: entries.length,
-      done: entries.filter(e => e.status === 'done').length,
-      pend: entries.filter(e => e.status === 'pend').length,
-      inc:  entries.filter(e => e.status === 'inc').map(e => e.obs || 'Otro')
-    };
-  });
-}
-
-// Sesión del panel
-let role = null;
-let allowed = [];
-let currentZone = null;
-let zoneTab = 'all';
-let lastSummary = '';
+const $ = id => document.getElementById(id);
 
 // =====================================================================
 // Utilidades
 // =====================================================================
-const $ = id => document.getElementById(id);
-let pin = '';
-let drawing = false, lastX = 0, lastY = 0, sigDrawn = false;
-let current = null;
-let online = false;
-let pendingFilter = 'all';
-
-function show(id){
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  window.scrollTo(0,0);
-  if (id === 'list') renderList();
-  if (id === 'summary') renderSummary();
-  if (id === 'sign') setTimeout(resizeSig, 0);
-  if (id === 'admin') renderAdmin();
-  if (id === 'zoneView') renderZone();
+function hoyCuba() {
+  return new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Havana' });
 }
-function toast(msg){
+function ahoraCuba() {
+  return new Date().toLocaleString('sv-SE', { timeZone: 'America/Havana' }).slice(0, 16);
+}
+function uuid() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo(0, 0);
+  if (id === 'sync') renderSync();
+  if (id === 'list') renderList();
+  if (id === 'resumen') renderResumen();
+  if (id === 'admin') renderAdmin();
+}
+function toast(msg) {
   const t = $('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2400);
 }
-function setSync(text, cls){
-  const s = $('syncState');
-  s.textContent = text;
-  s.className = 'sync ' + cls;
+function guardarCola() { S.set('cola', cola); pintarEstado(); }
+function pintarEstado() {
+  const on = navigator.onLine;
+  const e = $('estadoRed');
+  e.textContent = (on ? 'En línea' : 'Sin conexión') + (cola.length ? ' · ' + cola.length + ' por enviar' : '');
+  e.className = 'estado ' + (on ? 'ok' : 'off');
 }
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
-// Totales del listado: bolsas, piezas de pan y galletas (por palabra clave del texto)
-function totalsOf(entries){
-  let pan = 0, gal = 0;
-  entries.forEach(e => e.items.forEach(t => {
-    const q = parseInt(t, 10) || 1;
-    const low = t.toLowerCase();
-    if (low.includes('galleta')) gal += q;
-    else if (low.includes('pan')) pan += q;
-  }));
-  return {bolsas: entries.length, pan, gal};
-}
+window.addEventListener('online', pintarEstado);
+window.addEventListener('offline', pintarEstado);
 
 // =====================================================================
-// Acceso del repartidor
+// Comunicación con el servidor
 // =====================================================================
-$('keypad').innerHTML = ['1','2','3','4','5','6','7','8','9','del','0','ok'].map(k => {
-  if (k === 'del') return `<button class="key fn" data-key="del">Borrar</button>`;
-  if (k === 'ok')  return `<button class="key fn" data-key="ok" style="visibility:hidden"></button>`;
-  return `<button class="key" data-key="${k}">${k}</button>`;
-}).join('');
-function paintPin(){
-  document.querySelectorAll('#dots span').forEach((s,i) => s.classList.toggle('f', i < pin.length));
-  $('loginBtn').disabled = pin.length !== 4;
-}
-$('keypad').addEventListener('click', e => {
-  const b = e.target.closest('button[data-key]');
-  if (!b) return;
-  const k = b.dataset.key;
-  if (k === 'del') pin = pin.slice(0,-1);
-  else if (/^\d$/.test(k) && pin.length < 4) pin += k;
-  paintPin();
-});
-$('loginBtn').addEventListener('click', () => {
-  if (pin === CONFIG.courierPin){ pin = ''; paintPin(); show('sync'); }
-  else { toast('PIN incorrecto. Inténtalo de nuevo.'); pin = ''; paintPin(); }
-});
-
-// =====================================================================
-// Sincronización (repartidor)
-// =====================================================================
-$('downloadBtn').addEventListener('click', () => {
-  $('downloadBtn').disabled = true;
-  $('syncNote').textContent = 'Descargando 8 entregas…';
-  setTimeout(() => $('syncFill').style.width = '100%', 30);
-  setTimeout(() => {
-    setSync('Lista · sin conexión', 'ok');
-    $('syncNote').textContent = 'Descargado a las 7:42. Ya puedes trabajar sin internet.';
-    $('downloadBtn').style.display = 'none';
-    $('goListBtn').style.display = 'block';
-  }, 1600);
-});
-$('goListBtn').addEventListener('click', () => show('list'));
-
-// =====================================================================
-// Lista y detalle (repartidor)
-// =====================================================================
-document.querySelectorAll('.chip[data-filter]').forEach(c => c.addEventListener('click', () => {
-  pendingFilter = c.dataset.filter;
-  document.querySelectorAll('.chip[data-filter]').forEach(x => x.classList.toggle('on', x === c));
-  renderList();
-}));
-function renderList(){
-  const done = DATA.filter(d => d.status === 'done').length;
-  const inc  = DATA.filter(d => d.status === 'inc').length;
-  $('listSummary').textContent = `${done} entregadas · ${inc} incidencias · ${DATA.length - done - inc} pendientes`;
-  const rows = DATA.filter(d => pendingFilter === 'all' || d.status === 'pend');
-  $('listCards').innerHTML = rows.map(d => `
-    <button class="card" data-n="${d.n}">
-      <span class="num">${d.n}</span>
-      <span>
-        <span class="name">${esc(d.name)}</span><br>
-        <span class="addr">${esc(d.addr)}</span><br>
-        <span class="pill ${d.status}">${LABEL[d.status]}</span>
-      </span>
-    </button>`).join('') || '<p class="empty">No hay entregas en esta lista.</p>';
-}
-$('listCards').addEventListener('click', e => {
-  const c = e.target.closest('.card');
-  if (c) openDetail(+c.dataset.n);
-});
-function openDetail(n){
-  current = DATA.find(d => d.n === n);
-  $('detailNum').textContent = `Entrega ${current.n} de ${DATA.length}`;
-  $('detailName').textContent = current.name;
-  $('detailAddr').textContent = current.addr;
-  $('detailTel').textContent = current.tel;
-  $('detailTel').href = 'tel:' + current.tel.replace(/\s/g,'');
-  $('detailItems').innerHTML = `<ul class="items">${current.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
-  $('reasonSheet').classList.remove('open');
-  $('deliverBtn').disabled = current.status === 'done';
-  $('deliverBtn').textContent = current.status === 'done' ? 'Ya entregada' : 'Entregado, pedir firma';
-  show('detail');
-}
-$('notDeliveredBtn').addEventListener('click', () => $('reasonSheet').classList.toggle('open'));
-$('confirmReason').addEventListener('click', () => {
-  const r = document.querySelector('input[name="reason"]:checked');
-  if (!r){ toast('Elige una observación primero.'); return; }
-  current.status = 'inc';
-  current.obs = r.value;
-  current.sent = false;
-  toast('Incidencia guardada en el teléfono.');
-  show('list');
-});
-
-// =====================================================================
-// Firma (repartidor)
-// =====================================================================
-$('deliverBtn').addEventListener('click', () => {
-  $('signFor').textContent = `${current.name} · ${current.addr}`;
-  sigDrawn = false;
-  show('sign');
-});
-const canvas = $('sigCanvas');
-const ctx = canvas.getContext('2d');
-function resizeSig(){
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = canvas.clientWidth * ratio;
-  canvas.height = canvas.clientHeight * ratio;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#1E2F4D';
-  sigDrawn = false;
-}
-function pos(e){ const r = canvas.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
-canvas.addEventListener('pointerdown', e => {
-  drawing = true;
-  const p = pos(e); lastX = p.x; lastY = p.y;
-  canvas.setPointerCapture(e.pointerId);
-});
-canvas.addEventListener('pointermove', e => {
-  if (!drawing) return;
-  const p = pos(e);
-  ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
-  lastX = p.x; lastY = p.y; sigDrawn = true;
-});
-['pointerup','pointercancel'].forEach(ev => canvas.addEventListener(ev, () => drawing = false));
-$('clearSig').addEventListener('click', () => { ctx.clearRect(0,0,canvas.width,canvas.height); sigDrawn = false; });
-$('confirmSig').addEventListener('click', () => {
-  if (!sigDrawn){ toast('Pide que firmen antes de confirmar.'); return; }
-  current.status = 'done';
-  current.sent = false;
-  current.sig = true;
-  toast('Entrega confirmada con firma.');
-  show('list');
-});
-
-// =====================================================================
-// Resumen del repartidor
-// =====================================================================
-function renderSummary(){
-  const done = DATA.filter(d => d.status === 'done').length;
-  const inc  = DATA.filter(d => d.status === 'inc').length;
-  const pend = DATA.length - done - inc;
-  $('stDone').textContent = done;
-  $('stPend').textContent = pend;
-  $('stInc').textContent = inc;
-  $('progressFill').style.width = Math.round((done + inc) / DATA.length * 100) + '%';
-  $('progressText').textContent = `${done + inc} de ${DATA.length} entregas cerradas`;
-  const p = DATA.filter(d => !d.sent && d.status !== 'pend').length;
-  $('pendingText').textContent = p
-    ? `${p} ${p === 1 ? 'cambio' : 'cambios'} guardados. Se envían al recuperar conexión.`
-    : 'Todo está sincronizado.';
-  $('sendBtn').disabled = !online || p === 0;
-  $('toggleNet').textContent = online ? 'Simular sin conexión' : 'Simular conexión';
-  setSync(online ? 'En línea' : 'Sin conexión', online ? 'ok' : 'off');
-}
-$('toggleNet').addEventListener('click', () => {
-  online = !online;
-  renderSummary();
-  toast(online ? 'Conexión disponible.' : 'Sin conexión. Los cambios se guardan aquí.');
-});
-$('sendBtn').addEventListener('click', () => {
-  DATA.forEach(d => d.sent = true);
-  renderSummary();
-  toast('Cambios enviados. Todo sincronizado.');
-});
-
-// =====================================================================
-// Acceso al panel
-// =====================================================================
-$('adminLoginBtn').addEventListener('click', () => {
-  const pass = $('adminPass').value;
-  if (pass === CONFIG.adminPassword){
-    role = 'admin';
-    allowed = ALL_IDS;
-    $('roleLabel').textContent = 'Administrador · todas las zonas';
-  } else if (pass === CONFIG.supervisorPassword){
-    role = 'supervisor';
-    allowed = [2, 3];
-    $('roleLabel').textContent = 'Supervisor · Zonas 2 y 3';
-  } else {
-    toast('Contraseña incorrecta.');
-    return;
+async function api(accion, params) {
+  const url = CONFIG.API_URL + '?' + new URLSearchParams(Object.assign({ accion }, params || {}));
+  try {
+    const r = await fetch(url);
+    return await r.json();
+  } catch (e) {
+    return { ok: false, red: true, error: 'Sin conexión con el servidor. Los cambios se guardan en el teléfono.' };
   }
-  $('adminPass').value = '';
+}
+async function apiPost(cuerpo) {
+  try {
+    const r = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(cuerpo)
+    });
+    return await r.json();
+  } catch (e) {
+    return { ok: false, red: true, error: 'Sin conexión con el servidor. Los cambios se guardan en el teléfono.' };
+  }
+}
+function sesionVigente() {
+  return sesion && sesion.token && Date.now() < sesion.expira ? sesion : null;
+}
+function cerrarSesion(mensaje) {
+  sesion = null;
+  S.del('sesion');
+  if (mensaje) toast(mensaje);
+  show('welcome');
+}
+function sesionVencida(r) {
+  if (r && r.error && /Sesión vencida|no activo/i.test(r.error)) {
+    cerrarSesion('Tu sesión venció. Vuelve a iniciar sesión; tus cambios siguen guardados.');
+    return true;
+  }
+  return false;
+}
+
+// =====================================================================
+// Acceso
+// =====================================================================
+$('loginUsuario').value = '';
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const dest = b.dataset.go;
+  if (dest === 'login') { $('loginTexto').textContent = 'Escribe tu usuario y tu PIN.'; }
+  show(dest);
+}));
+
+async function entrar(usuario, secreto, errorEl, botonEl) {
+  errorEl.textContent = '';
+  if (!usuario || !secreto) { errorEl.textContent = 'Escribe el usuario y la contraseña.'; return null; }
+  botonEl.disabled = true;
+  const r = await api('login', { usuario: usuario.trim(), secreto: secreto });
+  botonEl.disabled = false;
+  if (!r.ok) { errorEl.textContent = r.error || 'No se pudo iniciar sesión.'; return null; }
+  sesion = {
+    token: r.token,
+    usuario: usuario.trim().toUpperCase(),
+    nombre: r.nombre,
+    rol: r.rol,
+    zonas: r.zonas,
+    expira: Date.now() + 5.5 * 3600 * 1000   // el servidor vence a las 6 horas
+  };
+  S.set('sesion', sesion);
+  return sesion;
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  const s = await entrar($('loginUsuario').value, $('loginSecreto').value, $('loginError'), $('loginBtn'));
+  if (!s) return;
+  $('loginSecreto').value = '';
+  show(s.rol === 'REPARTIDOR' ? 'sync' : 'admin');
+});
+
+$('admEntrarBtn').addEventListener('click', async () => {
+  const s = await entrar($('admUsuario').value, $('admSecreto').value, $('admError'), $('admEntrarBtn'));
+  if (!s) return;
+  $('admSecreto').value = '';
+  if (s.rol === 'REPARTIDOR') { cerrarSesion('Esta cuenta es de repartidor. Entra desde "Soy repartidor".'); return; }
   show('admin');
 });
 
-function allowedZones(){ return zonesNow().filter(z => allowed.includes(z.id)); }
-function findEntry(pedido){
-  for (const z of allowedZones()){
-    const e = z.entries.find(x => x.pedido === pedido);
-    if (e) return {entry: e, zone: z};
+function salirSegunCola() {
+  if (cola.length) {
+    toast('Tienes ' + cola.length + ' cambio(s) sin enviar. Envíalos antes de cerrar sesión.');
+    return false;
   }
-  return null;
+  cerrarSesion('Sesión cerrada.');
+  return true;
+}
+$('syncLogout').addEventListener('click', salirSegunCola);
+$('listLogout').addEventListener('click', salirSegunCola);
+$('admLogout').addEventListener('click', salirSegunCola);
+
+// =====================================================================
+// Repartidor: descarga
+// =====================================================================
+function renderSync() {
+  const s = sesionVigente();
+  if (!s) { cerrarSesion('Inicia sesión para continuar.'); return; }
+  $('syncHola').textContent = 'Hola, ' + s.nombre + '.';
+  const zonas = Array.isArray(s.zonas) ? s.zonas.join(', ') : 'Todas';
+  $('syncZona').textContent = zonas;
+  if (!$('syncFecha').value) $('syncFecha').value = hoyCuba();
+  $('syncInfo').textContent = datos
+    ? 'Última descarga: ' + datos.fecha + ' (' + datos.pedidos.length + ' entregas).'
+    : 'Aún no has descargado entregas.';
+  $('irListaBtn').style.display = datos ? 'block' : 'none';
+  $('syncAviso').innerHTML = '';
 }
 
-// Búsqueda: beneficiario, dirección, contacto o pedido
-$('adminSearch').addEventListener('input', renderSearch);
-function renderSearch(){
-  const q = $('adminSearch').value.trim().toLowerCase();
-  const box = $('searchResults');
-  const body = $('panelBody');
-  if (q.length < 2){
-    box.innerHTML = '';
-    body.style.display = 'block';
+$('descargarBtn').addEventListener('click', async () => {
+  const s = sesionVigente();
+  if (!s) { cerrarSesion('Inicia sesión para continuar.'); return; }
+  const fecha = $('syncFecha').value;
+  if (!fecha) { $('syncError').textContent = 'Elige la fecha.'; return; }
+  if (cola.length) {
+    toast('Primero envía los ' + cola.length + ' cambio(s) pendientes.');
+    show('resumen');
     return;
   }
-  body.style.display = 'none';
-  const hits = [];
-  allowedZones().forEach(z => z.entries.forEach(e => {
-    const hay = [e.name, e.addr, e.tel, e.pedido].join(' ').toLowerCase();
-    if (hay.includes(q)) hits.push({e, z});
-  }));
-  box.innerHTML = hits.length
-    ? `<p class="small" style="margin-bottom:8px">${hits.length} resultado(s)</p>` + hits.map(({e,z}) => `
-        <button class="card" data-p="${e.pedido}">
-          <span class="num" style="font-size:14px;min-width:56px">${e.pedido.slice(-3)}</span>
-          <span>
-            <span class="name">${esc(e.name)}</span><br>
-            <span class="addr">${esc(e.addr)}</span><br>
-            <span class="small">${esc(z.name)} · <span class="pill ${e.status}" style="margin-top:0">${LABEL[e.status]}</span></span>
-          </span>
-        </button>`).join('')
-    : '<p class="empty">Sin resultados. Prueba con otro nombre, dirección o número de pedido.</p>';
-}
-$('searchResults').addEventListener('click', e => {
-  const b = e.target.closest('[data-p]');
-  if (b) openAdminDetail(b.dataset.p, 'admin');
+  $('descargarBtn').disabled = true;
+  $('syncError').textContent = '';
+  const r = await api('entregas', { token: s.token, fecha: fecha });
+  $('descargarBtn').disabled = false;
+  if (!r.ok) {
+    if (!sesionVencida(r)) $('syncError').textContent = r.error || 'No se pudo descargar.';
+    return;
+  }
+  datos = { fecha: r.fecha, pedidos: r.pedidos, productos: r.productos, zonas: r.zonas, arrastradas: r.arrastradas };
+  S.set('datos', datos);
+  if (datos.arrastradas > 0) {
+    $('syncAviso').innerHTML = '<div class="aviso">Esta descarga incluye <b>' + datos.arrastradas +
+      '</b> entrega(s) pendientes de días anteriores.</div>';
+  }
+  toast('Descarga lista: ' + datos.pedidos.length + ' entregas.');
+  show('list');
 });
-
-// Panel principal
-function renderAdmin(){
-  renderSearch();
-  const zs = allowedZones();
-  const assigned = zs.reduce((a,z) => a + z.assigned, 0);
-  const done     = zs.reduce((a,z) => a + z.done, 0);
-  const pend     = zs.reduce((a,z) => a + z.pend, 0);
-  const inc      = zs.reduce((a,z) => a + z.inc.length, 0);
-  $('aTotal').textContent = assigned;
-  $('aDone').textContent = done;
-  $('aPend').textContent = pend;
-  $('aInc').textContent = inc;
-  $('aPct').textContent = assigned ? Math.round((done + inc) / assigned * 100) + '%' : '0%';
-
-  $('zoneList').innerHTML = zs.map(z => {
-    const pctDone = z.assigned ? Math.round(z.done / z.assigned * 100) : 0;
-    return `
-      <button class="block zbtn" data-zone="${z.id}">
-        <div class="zone-head"><b>${esc(z.name)}</b><span class="small">${esc(z.rep)}</span></div>
-        <div class="small" style="margin-top:4px">${z.done} de ${z.assigned} entregadas</div>
-        <div class="bar"><span style="width:${pctDone}%"></span></div>
-        <div class="small"><b style="color:var(--choc)">${z.pend} pendientes</b> · ${z.inc.length} incidencias</div>
-      </button>`;
-  }).join('');
-
-  const counts = REASONS.map(r => [r, zs.reduce((a,z) => a + z.inc.filter(x => x === r).length, 0)]);
-  const max = Math.max(1, ...counts.map(([,n]) => n));
-  $('causes').innerHTML = counts.map(([r,n]) => `
-    <div class="cause-row">
-      <div class="top"><span>${r}</span><b>${n}</b></div>
-      <div class="bar" style="margin-top:4px"><span style="width:${n/max*100}%;background:var(--choc)"></span></div>
-    </div>`).join('');
-
-  const incs = zs.flatMap(z => z.entries.filter(e => e.status === 'inc').map(e => ({e, z})));
-  $('incList').innerHTML = incs.length
-    ? incs.map(({e,z}) => `
-        <button class="inc-row" data-p="${e.pedido}">
-          <span><b style="font-size:16px">${esc(e.name)}</b><br><span class="small">${esc(z.name)}</span></span>
-          <span class="pill inc" style="margin-top:0">${esc(e.obs)}</span>
-        </button>`).join('')
-    : '<p class="empty">No hay incidencias registradas hoy.</p>';
-
-  $('aExportNote').textContent = '';
-}
-$('zoneList').addEventListener('click', e => {
-  const b = e.target.closest('[data-zone]');
-  if (!b) return;
-  currentZone = +b.dataset.zone;
-  zoneTab = 'all';
-  show('zoneView');
-});
-$('incList').addEventListener('click', e => {
-  const b = e.target.closest('[data-p]');
-  if (b) openAdminDetail(b.dataset.p, 'admin');
-});
-$('aExport').addEventListener('click', () => {
-  $('aExportNote').textContent = 'El listado se genera con los datos de todas las zonas cuando haya conexión.';
-  toast('Exportación preparada para cuando haya conexión.');
-});
+$('irListaBtn').addEventListener('click', () => show('list'));
 
 // =====================================================================
-// Listado de una zona (formato del documento actual)
+// Repartidor: listado agrupado por zona y reparto
 // =====================================================================
-function renderZone(){
-  const z = allowedZones().find(x => x.id === currentZone);
-  if (!z){ show('admin'); return; }
-  $('zvTitle').textContent = z.name;
-  $('zvMeta').innerHTML = `Zona: ${esc(z.name.split(' · ')[1])}<br>Fecha: domingo 20/12/2026`;
-  const t = totalsOf(z.entries);
-  $('zvTotals').textContent =
-    `Total de bolsas a repartir: ${t.bolsas}  |  Pan: ${t.pan} piezas  |  Galletas: ${t.gal} unidades`;
-
-  $('tabAll').textContent = `Todas (${z.assigned})`;
-  $('tabPend').textContent = `Pendientes (${z.pend})`;
-  $('tabDone').textContent = `Entregadas (${z.done})`;
-  $('tabInc').textContent  = `Incidencias (${z.inc.length})`;
-  document.querySelectorAll('.chip[data-tab]').forEach(c => c.classList.toggle('on', c.dataset.tab === zoneTab));
-
-  const rows = z.entries.filter(e => zoneTab === 'all' || e.status === zoneTab);
-  $('zvRows').innerHTML = rows.length ? rows.map(e => `
-    <tr data-p="${e.pedido}">
-      <td class="c">${e.n}</td>
-      <td>${esc(e.name)}</td>
-      <td>${esc(e.addr)}</td>
-      <td>${esc(e.tel)}</td>
-      <td>${e.items.map(esc).join('<br>')}</td>
-      <td>${esc(e.obs)}</td>
-      <td class="c">${e.sig ? 'Firmada' : ''}</td>
-    </tr>`).join('')
-    : `<tr><td colspan="7" class="empty">No hay entregas en esta lista.</td></tr>`;
-}
-document.querySelectorAll('.chip[data-tab]').forEach(c => c.addEventListener('click', () => {
-  zoneTab = c.dataset.tab;
-  renderZone();
+document.querySelectorAll('.chip[data-filtro]').forEach(c => c.addEventListener('click', () => {
+  filtro = c.dataset.filtro;
+  document.querySelectorAll('.chip[data-filtro]').forEach(x => x.classList.toggle('on', x === c));
+  renderList();
 }));
-$('zvRows').addEventListener('click', e => {
-  const tr = e.target.closest('tr[data-p]');
-  if (tr) openAdminDetail(tr.dataset.p, 'zoneView');
+
+function estadoPill(p) {
+  const etiqueta = { PENDIENTE: 'Pendiente', ENTREGADA: 'Entregada', INCIDENCIA: 'Incidencia', CANCELADA: 'Cancelada' };
+  const cls = { PENDIENTE: 'pend', ENTREGADA: 'done', INCIDENCIA: 'inc', CANCELADA: 'canc' };
+  return '<span class="pill ' + cls[p.estado] + '">' + etiqueta[p.estado] + '</span>';
+}
+function tipoPill(p) {
+  return '<span class="pill ' + (p.tipo === 'EVE' ? 'eve' : 'ped') + '">' + (p.tipo === 'EVE' ? 'Evento' : 'Contrato') + '</span>';
+}
+
+function renderList() {
+  if (!datos) { $('listCards').innerHTML = '<p class="empty">No hay entregas descargadas. Descarga primero.</p>'; return; }
+  const hechas = datos.pedidos.filter(p => p.estado === 'ENTREGADA').length;
+  const inc = datos.pedidos.filter(p => p.estado === 'INCIDENCIA').length;
+  $('listResumen').textContent = 'Fecha ' + datos.fecha + ' · ' + hechas + ' entregadas · ' + inc + ' incidencias · ' +
+    datos.pedidos.filter(p => p.estado === 'PENDIENTE').length + ' pendientes';
+
+  const lista = datos.pedidos
+    .filter(p => p.estado !== 'CANCELADA')
+    .filter(p => filtro === 'todas' || p.estado === 'PENDIENTE')
+    .sort((a, b) => (a.zona + a.reparto).localeCompare(b.zona + b.reparto) || a.num_ruta - b.num_ruta);
+
+  let html = '', grupoActual = '';
+  lista.forEach(p => {
+    const g = p.zona + ' · ' + p.reparto;
+    if (g !== grupoActual) { html += '<div class="grupo">' + esc(g) + '</div>'; grupoActual = g; }
+    html += '<button class="card" data-id="' + esc(p.pedido_id) + '">' +
+      '<span class="num">' + p.num_ruta + '</span><span>' +
+      '<span class="nom">' + esc(p.beneficiario) + '</span><br>' +
+      '<span class="dir">' + esc(p.direccion) + '</span><br>' +
+      tipoPill(p) + estadoPill(p) +
+      (p.arrastrada ? '<br><span class="small">Arrastrada desde ' + esc(p.fecha_original) + '</span>' : '') +
+      '</span></button>';
+  });
+  $('listCards').innerHTML = html || '<p class="empty">No hay entregas en esta lista.</p>';
+}
+$('listCards').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]');
+  if (b) openDetail(b.dataset.id);
 });
 
 // =====================================================================
-// Expediente de una entrega
+// Repartidor: detalle y acciones
 // =====================================================================
-function openAdminDetail(pedido, back){
-  const found = findEntry(pedido);
-  if (!found) return;
-  const e = found.entry;
-  const z = found.zone;
+function buscar(id) { return datos.pedidos.find(p => p.pedido_id === id); }
 
-  const b = $('adminBack');
-  b.dataset.go = back;
-  b.textContent = back === 'zoneView' ? 'Volver al listado de la zona' : 'Volver al panel';
-
-  $('adDoc').textContent = `${e.pedido} · ${z.name}`;
-  $('adName').textContent = e.name;
-
-  $('adBody').innerHTML = `
-    <div class="block">
-      <div class="label">Estado</div>
-      <div class="value"><span class="pill ${e.status}" style="margin-top:0">${LABEL[e.status]}</span></div>
-      <div style="margin-top:10px">
-        <div class="row"><span>Firma de quien recibe</span><b>${e.sig ? 'Firmada' : 'No firmada'}</b></div>
-        <div class="row"><span>Observaciones</span><b>${esc(e.obs || '—')}</b></div>
-      </div>
-    </div>
-    <div class="block">
-      <div class="label">Beneficiario</div>
-      <div class="value">${esc(e.name)}</div>
-      <div class="small" style="margin-top:4px">${esc(e.tel)}</div>
-      <div class="small" style="margin-top:4px">${esc(e.addr)}</div>
-    </div>
-    <div class="block">
-      <div class="label">Entrega</div>
-      <ul class="items">${e.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-    </div>`;
-
-  lastSummary =
-`Pedido ${e.pedido} · ${z.name} · domingo 20/12/2026
-Beneficiario: ${e.name}
-Contacto: ${e.tel}
-Dirección: ${e.addr}
-Entrega: ${e.items.join(', ')}
-Estado: ${LABEL[e.status]}
-Firma de quien recibe: ${e.sig ? 'firmada' : 'no firmada'}
-Observaciones: ${e.obs || '—'}`;
-  $('copyNote').textContent = '';
-  show('adminDetail');
+function openDetail(id) {
+  actual = buscar(id);
+  if (!actual) return;
+  $('detNum').textContent = 'Ruta ' + actual.num_ruta + ' · ' + actual.zona + ' · ' + actual.reparto;
+  $('detName').textContent = actual.beneficiario;
+  $('detDir').textContent = actual.direccion;
+  $('detTel').innerHTML = actual.contacto
+    ? '<a href="tel:' + esc(actual.contacto.replace(/[^0-9+/]/g, '').split('/')[0]) + '">' + esc(actual.contacto) + '</a>'
+    : 'Sin contacto';
+  $('detItems').innerHTML = (datos.productos || [])
+    .filter(x => x.pedido_id === actual.pedido_id)
+    .map(x => '<div>' + esc(x.cantidad) + ' × ' + esc(x.producto) + ' (' + esc(x.unidad) + ')</div>').join('') || '—';
+  $('detObs').textContent = actual.observaciones || '—';
+  $('detObsBox').style.display = actual.observaciones ? 'block' : 'none';
+  const cerrada = actual.estado !== 'PENDIENTE';
+  $('entregarBtn').disabled = cerrada;
+  $('noEntregadoBtn').disabled = cerrada;
+  $('entregarBtn').textContent = cerrada ? 'Ya registrada (' + actual.estado.toLowerCase() + ')' : 'Entregado, pedir firma';
+  $('motivoBox').classList.remove('open');
+  $('detError').textContent = '';
+  show('detail');
 }
-$('copyBtn').addEventListener('click', () => {
-  if (!navigator.clipboard){
-    $('copyNote').textContent = 'Este navegador no permite copiar. Selecciona el texto manualmente.';
+
+$('noEntregadoBtn').addEventListener('click', () => $('motivoBox').classList.toggle('open'));
+
+$('guardarMotivo').addEventListener('click', () => {
+  const r = document.querySelector('input[name="motivo"]:checked');
+  if (!r) { $('detError').textContent = 'Elige un motivo.'; return; }
+  let motivo = r.value;
+  if (motivo === 'Otro') {
+    const t = $('motivoOtro').value.trim();
+    if (!t) { $('detError').textContent = 'Escribe el motivo.'; return; }
+    motivo = 'Otro: ' + t;
+  }
+  registrarCambio(actual, { estado: 'INCIDENCIA', motivo: motivo, firma: false });
+  toast('Incidencia guardada.');
+  show('list');
+});
+
+$('entregarBtn').addEventListener('click', () => {
+  $('signFor').textContent = actual.beneficiario + ' · ' + actual.direccion;
+  show('sign');
+});
+
+// ---------- Firma ----------
+const canvas = $('sigCanvas');
+const ctx = canvas.getContext('2d');
+let dibujando = false, px = 0, py = 0, firmada = false;
+
+function ajustarLienzo() {
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * ratio;
+  canvas.height = canvas.clientHeight * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#1E2F4D';
+  firmada = false;
+}
+function posicion(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+canvas.addEventListener('pointerdown', e => {
+  dibujando = true;
+  const p = posicion(e); px = p.x; py = p.y;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!dibujando) return;
+  const p = posicion(e);
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
+  px = p.x; py = p.y; firmada = true;
+});
+['pointerup', 'pointercancel'].forEach(ev => canvas.addEventListener(ev, () => dibujando = false));
+$('borrarFirma').addEventListener('click', () => { ctx.clearRect(0, 0, canvas.width, canvas.height); firmada = false; });
+$('confirmarFirma').addEventListener('click', () => {
+  if (!firmada) { toast('Pide que firmen antes de confirmar.'); return; }
+  registrarCambio(actual, { estado: 'ENTREGADA', motivo: '', firma: true });
+  toast('Entrega registrada con firma.');
+  show('list');
+});
+window.addEventListener('resize', () => { if ($('sign').classList.contains('active')) ajustarLienzo(); });
+
+// ---------- Registro local y cola ----------
+function registrarCambio(pedido, c) {
+  const fh = ahoraCuba();
+  cola.push({
+    uuid: uuid(),
+    pedido_id: pedido.pedido_id,
+    estado: c.estado,
+    motivo: c.motivo || '',
+    firma: !!c.firma,
+    fecha_hora: fh
+  });
+  pedido.estado = c.estado;
+  pedido.motivo_incidencia = c.motivo || '';
+  pedido.firma = !!c.firma;
+  pedido.fecha_hora = fh;
+  S.set('datos', datos);
+  guardarCola();
+}
+
+// =====================================================================
+// Repartidor: resumen y envío
+// =====================================================================
+function renderResumen() {
+  const d = datos ? datos.pedidos : [];
+  $('stHechas').textContent = d.filter(p => p.estado === 'ENTREGADA').length;
+  $('stPend').textContent = d.filter(p => p.estado === 'PENDIENTE').length;
+  $('stInc').textContent = d.filter(p => p.estado === 'INCIDENCIA').length;
+  $('colaTexto').textContent = cola.length
+    ? cola.length + ' cambio(s) guardados en el teléfono. Se envían cuando hay conexión.'
+    : 'Todo está enviado.';
+  $('enviarBtn').disabled = cola.length === 0;
+  $('enviarError').textContent = '';
+}
+
+async function enviarCola() {
+  const s = sesionVigente();
+  if (!s) { cerrarSesion('Inicia sesión para enviar los cambios. Se conservan en el teléfono.'); return false; }
+  if (!cola.length) return true;
+  const r = await apiPost({ accion: 'sincronizar', token: s.token, cambios: cola });
+  if (!r.ok) {
+    if (!sesionVencida(r)) $('enviarError').textContent = r.error || 'No se pudo enviar. Quedan guardados.';
+    return false;
+  }
+  const rech = r.rechazados || [];
+  cola = [];
+  guardarCola();
+  $('resultadoEnvio').innerHTML = '<div class="block"><div class="label">Resultado</div><div class="value">' +
+    'Aplicados: ' + r.aplicados + ' · Ya recibidos: ' + r.duplicados + ' · Rechazados: ' + rech.length +
+    (rech.length ? '<br><span class="small">' + rech.map(esc).join('<br>') + '</span>' : '') +
+    '</div></div>';
+  toast('Cambios enviados.');
+  return true;
+}
+$('enviarBtn').addEventListener('click', async () => {
+  $('enviarBtn').disabled = true;
+  await enviarCola();
+  renderResumen();
+});
+
+// =====================================================================
+// Administrador / supervisor: panel
+// =====================================================================
+function renderAdmin() {
+  const s = sesionVigente();
+  if (!s) { cerrarSesion('Inicia sesión para continuar.'); return; }
+  $('admRol').textContent = (s.rol === 'ADMIN' ? 'Administrador' : 'Supervisor') + ' · ' +
+    (Array.isArray(s.zonas) ? s.zonas.join(', ') : 'todas las zonas');
+  if (!$('admFecha').value) $('admFecha').value = hoyCuba();
+  if (datos && !admFecha) admFecha = datos.fecha;
+  pintarPanel();
+}
+
+async function cargarPanel() {
+  const s = sesionVigente();
+  if (!s) { cerrarSesion('Inicia sesión para continuar.'); return; }
+  const fecha = $('admFecha').value;
+  if (!fecha) return;
+  $('admGlobalError').textContent = '';
+  const r = await api('entregas', { token: s.token, fecha: fecha });
+  if (!r.ok) {
+    if (!sesionVencida(r)) $('admGlobalError').textContent = r.error || 'No se pudo cargar.';
     return;
   }
-  navigator.clipboard.writeText(lastSummary)
-    .then(() => { $('copyNote').textContent = 'Datos copiados. Puedes pegarlos en el ERP o en un mensaje.'; })
-    .catch(() => { $('copyNote').textContent = 'No se pudo copiar. Inténtalo de nuevo.'; });
+  datos = { fecha: r.fecha, pedidos: r.pedidos, productos: r.productos, zonas: r.zonas, arrastradas: r.arrastradas };
+  S.set('datos', datos);
+  admFecha = fecha;
+  pintarPanel();
+}
+$('admCargarBtn').addEventListener('click', cargarPanel);
+$('admBuscar').addEventListener('input', pintarPanel);
+
+function pintarPanel() {
+  const d = datos ? datos.pedidos.filter(p => p.estado !== 'CANCELADA' || true) : [];
+  $('aTotal').textContent = d.length;
+  $('aHechas').textContent = d.filter(p => p.estado === 'ENTREGADA').length;
+  $('aPend').textContent = d.filter(p => p.estado === 'PENDIENTE').length;
+  $('aInc').textContent = 'Incidencias: ' + d.filter(p => p.estado === 'INCIDENCIA').length +
+    ' · Canceladas: ' + d.filter(p => p.estado === 'CANCELADA').length +
+    (datos ? ' · Fecha ' + datos.fecha : '');
+
+  const q = $('admBuscar').value.trim().toLowerCase();
+  let lista = d;
+  if (q) lista = d.filter(p => [p.beneficiario, p.direccion, p.contacto, p.pedido_id].join(' ').toLowerCase().indexOf(q) !== -1);
+  lista = lista.slice().sort((a, b) => (a.zona + a.reparto).localeCompare(b.zona + b.reparto) || a.num_ruta - b.num_ruta);
+
+  let html = '', grupo = '';
+  lista.forEach(p => {
+    const g = p.zona + ' · ' + p.reparto;
+    if (g !== grupo) { html += '<div class="grupo">' + esc(g) + '</div>'; grupo = g; }
+    html += '<button class="card" data-p="' + esc(p.pedido_id) + '">' +
+      '<span class="num">' + p.num_ruta + '</span><span>' +
+      '<span class="nom">' + esc(p.beneficiario) + '</span><br>' +
+      '<span class="dir">' + esc(p.direccion) + '</span><br>' +
+      tipoPill(p) + estadoPill(p) + '</span></button>';
+  });
+  $('admLista').innerHTML = html || '<p class="empty">No hay entregas. Elige una fecha y pulsa Cargar.</p>';
+}
+$('admLista').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]');
+  if (b) openExpediente(b.dataset.p);
 });
 
 // =====================================================================
-// Navegación
+// Expediente (administrador / supervisor)
 // =====================================================================
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+function openExpediente(id) {
+  const p = buscar(id);
+  if (!p) return;
+  actual = p;
+  const s = sesionVigente();
+  $('expDoc').textContent = p.pedido_id + ' · ' + p.zona + ' · ' + p.reparto;
+  $('expName').textContent = p.beneficiario;
+  const prods = (datos.productos || []).filter(x => x.pedido_id === p.pedido_id)
+    .map(x => '<div>' + esc(x.cantidad) + ' × ' + esc(x.producto) + '</div>').join('') || '—';
+  $('expBody').innerHTML =
+    '<div class="block"><div class="label">Estado</div><div class="value">' + estadoPill(p) + tipoPill(p) +
+    (p.arrastrada ? '<div class="small">Arrastrada desde ' + esc(p.fecha_original) + '</div>' : '') + '</div></div>' +
+    '<div class="block"><div class="label">Beneficiario</div><div class="value">' + esc(p.beneficiario) + '</div>' +
+    '<div class="small" style="margin-top:4px">' + esc(p.contacto || 'Sin contacto') + '</div>' +
+    '<div class="small" style="margin-top:4px">' + esc(p.direccion) + '</div></div>' +
+    '<div class="block"><div class="label">Entrega</div><div class="value">' + prods + '</div></div>' +
+    '<div class="block"><div class="label">Firma de quien recibe</div><div class="value">' + (p.firma ? 'Firmada' : 'No firmada') + '</div>' +
+    '<div class="label" style="margin-top:8px">Observaciones</div><div class="value">' + esc(p.observaciones || p.motivo_incidencia || '—') + '</div></div>';
+  const puedeCancelar = s && s.rol === 'ADMIN' && p.estado !== 'CANCELADA';
+  $('expCancelBox').style.display = puedeCancelar ? 'block' : 'none';
+  $('expMotivo').value = '';
+  $('expError').textContent = '';
+  show('expediente');
+}
+
+$('expCancelarBtn').addEventListener('click', async () => {
+  const motivo = $('expMotivo').value.trim();
+  if (!motivo) { $('expError').textContent = 'Escribe el motivo de la cancelación.'; return; }
+  const p = actual;
+  const fh = ahoraCuba();
+  cola.push({ uuid: uuid(), pedido_id: p.pedido_id, estado: 'CANCELADA', motivo: '', observaciones: motivo, firma: false, fecha_hora: fh });
+  p.estado = 'CANCELADA';
+  S.set('datos', datos);
+  guardarCola();
+  const ok = await enviarCola();
+  $('expError').textContent = ok ? '' : 'La cancelación quedó guardada y se enviará cuando haya conexión.';
+  if (ok) { toast('Entrega cancelada.'); show('admin'); }
+});
+
+// =====================================================================
+// Arranque
+// =====================================================================
 $('brandName').textContent = CONFIG.appName;
 $('welcomeName').textContent = CONFIG.appName;
 $('welcomeTag').textContent = CONFIG.tagline;
 document.title = CONFIG.appName;
-paintPin();
+pintarEstado();
 </script>
 </body>
 </html>
