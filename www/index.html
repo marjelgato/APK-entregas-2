@@ -241,6 +241,7 @@ table.grid th{background:var(--navy);color:#fff}
         <div class="stat"><b id="aPend">0</b><span>Pendientes</span></div>
       </div>
       <div class="block" style="padding:10px"><div class="label" id="aInc"></div></div>
+      <button class="btn primary" data-go="produccion">Producción</button>
       <input id="admBuscar" class="field" type="search" placeholder="Buscar por nombre, dirección, contacto o pedido">
       <div id="admLista" style="margin-top:8px"></div>
       <div class="error" id="admGlobalError"></div>
@@ -260,6 +261,28 @@ table.grid th{background:var(--navy);color:#fff}
       <div class="error" id="expError"></div>
     </section>
 
+    <!-- Producción (administrador / supervisor) -->
+    <section class="screen" id="produccion">
+      <button class="back" data-go="admin">Volver al panel</button>
+      <h1>Producción</h1>
+      <div class="block">
+        <div class="label">Fecha</div>
+        <select id="prodFecha" class="field"></select>
+        <div class="label" style="margin-top:8px">Zona</div>
+        <select id="prodZona" class="field"></select>
+        <div class="label" style="margin-top:8px">Reparto</div>
+        <select id="prodReparto" class="field"></select>
+        <div class="label" style="margin-top:8px">Vista</div>
+        <div class="chips">
+          <button class="chip on" data-vista="resumen">Producir (resumen)</button>
+          <button class="chip" data-vista="ruta">Por reparto</button>
+        </div>
+      </div>
+      <div id="prodTotales"></div>
+      <div id="prodCuerpo"></div>
+      <div class="error" id="prodError"></div>
+    </section>
+
   </main>
 </div>
 <div class="toast" id="toast"></div>
@@ -272,7 +295,7 @@ table.grid th{background:var(--navy);color:#fff}
 const CONFIG = {
   appName: 'Servicio de Entregas',
   tagline: 'Entregas a domicilio',
-  API_URL: 'https://script.google.com/macros/s/AKfycbwu-dPvJOfhpYIGnCjAjjEnj5mupz35lKkv1wEDhON_AQchiFMOPyI_3Q8Uq-elKPiV/exec'
+  API_URL: 'https://script.google.com/macros/s/AKfycbxYd3atxG_i-F0DGMpxWceCfNxcGExn01Lr-MK8gpfGWMDqM1cDBXpNi6Tvkg47Q79a/exec'
 };
 
 // =====================================================================
@@ -317,6 +340,7 @@ function show(id) {
   if (id === 'list') renderList();
   if (id === 'resumen') renderResumen();
   if (id === 'admin') renderAdmin();
+  if (id === 'produccion') iniciarProduccion();
 }
 function toast(msg) {
   const t = $('toast');
@@ -778,6 +802,127 @@ $('expCancelarBtn').addEventListener('click', async () => {
   $('expError').textContent = ok ? '' : 'La cancelación quedó guardada y se enviará cuando haya conexión.';
   if (ok) { toast('Entrega cancelada.'); show('admin'); }
 });
+
+// =====================================================================
+// Producción (administrador / supervisor)
+// =====================================================================
+let prodData = null, prodVista = 'resumen';
+
+function iniciarProduccion() {
+  const s = sesionVigente();
+  if (!s || s.rol === 'REPARTIDOR') { cerrarSesion('Inicia sesión como administrador o supervisor.'); return; }
+  cargarProduccion($('prodFecha').value || hoyCuba());
+}
+
+async function cargarProduccion(fecha) {
+  const s = sesionVigente();
+  if (!s) { cerrarSesion('Inicia sesión para continuar.'); return; }
+  $('prodError').textContent = '';
+  const r = await api('produccion', { token: s.token, fecha: fecha });
+  if (!r.ok) {
+    if (!sesionVencida(r)) $('prodError').textContent = r.error || 'No se pudo cargar la producción.';
+    return;
+  }
+  prodData = r;
+  const lista = r.fechas.slice();
+  if (lista.indexOf(fecha) === -1) lista.unshift(fecha);
+  lista.sort().reverse();
+  $('prodFecha').innerHTML = lista.map(x => '<option value="' + x + '">' + x + '</option>').join('');
+  $('prodFecha').value = fecha;
+
+  const zonas = [...new Set(r.filas.map(f => f.zona))].sort();
+  const zAnt = $('prodZona').value;
+  $('prodZona').innerHTML = '<option value="">Todas las zonas</option>' +
+    zonas.map(z => '<option>' + esc(z) + '</option>').join('');
+  $('prodZona').value = zonas.indexOf(zAnt) !== -1 ? zAnt : '';
+  actualizarRepartos();
+  pintarProduccion();
+}
+
+function actualizarRepartos() {
+  const z = $('prodZona').value;
+  const reps = [...new Set(prodData.filas.filter(f => !z || f.zona === z).map(f => f.reparto))].sort();
+  const rAnt = $('prodReparto').value;
+  $('prodReparto').innerHTML = '<option value="">Todos los repartos</option>' +
+    reps.map(x => '<option>' + esc(x) + '</option>').join('');
+  $('prodReparto').value = reps.indexOf(rAnt) !== -1 ? rAnt : '';
+}
+
+function formatoCantidad(piezas, tipo, pp) {
+  if (tipo === 'pack' && pp > 0) {
+    const packs = Math.floor(piezas / pp), sueltas = piezas % pp;
+    return packs + ' pack' + (packs === 1 ? '' : 's') +
+      (sueltas ? ' + ' + sueltas + ' pzas sueltas' : '') +
+      ' <span class="small">(' + piezas + ' pzas)</span>';
+  }
+  return piezas + ' pzas';
+}
+
+function agrupar(filas) {
+  const m = {};
+  filas.forEach(f => {
+    if (!m[f.producto]) m[f.producto] = { producto: f.producto, categoria: f.categoria, tipo: f.tipo, pp: f.pp, piezas: 0 };
+    m[f.producto].piezas += f.piezas;
+  });
+  return Object.keys(m).map(k => m[k]).sort((a, b) => a.producto.localeCompare(b.producto));
+}
+
+function lineasProducto(lista, estilo) {
+  return lista.map(p => '<div class="block" style="padding:10px;' + (estilo || '') + '">' +
+    '<div class="label">' + esc(p.categoria) + '</div>' +
+    '<div class="value">' + esc(p.producto) + '</div>' +
+    '<div class="small">' + formatoCantidad(p.piezas, p.tipo, p.pp) + '</div></div>').join('');
+}
+
+function pintarProduccion() {
+  if (!prodData) return;
+  const z = $('prodZona').value, rp = $('prodReparto').value;
+  const filtradas = prodData.filas.filter(f => (!z || f.zona === z) && (!rp || f.reparto === rp));
+  const hoy = filtradas.filter(f => !f.arrastrada);
+  const arr = filtradas.filter(f => f.arrastrada);
+  const t = prodData.totales;
+
+  $('prodTotales').innerHTML =
+    '<div class="stats">' +
+    '<div class="stat"><b>' + t.pedidos_dia + '</b><span>Pedidos del día</span></div>' +
+    '<div class="stat"><b>' + t.entregadas + '</b><span>Entregadas</span></div>' +
+    '<div class="stat"><b>' + t.arrastradas + '</b><span>Arrastrados</span></div></div>' +
+    (prodData.sinCatalogar.length
+      ? '<div class="aviso">Productos sin catalogar (no suman): ' + prodData.sinCatalogar.map(esc).join(', ') + '</div>'
+      : '');
+
+  let html = '';
+  if (prodVista === 'resumen') {
+    ['Panadería', 'Dulcería'].forEach(cat => {
+      const lista = agrupar(hoy.filter(f => f.categoria === cat));
+      const total = lista.reduce((a, p) => a + p.piezas, 0);
+      html += '<div class="grupo">' + cat + ' · ' + total + ' pzas</div>' +
+        (lineasProducto(lista) || '<p class="empty">Sin producción para este filtro.</p>');
+    });
+  } else {
+    const grupos = {};
+    hoy.forEach(f => { const k = f.zona + ' · ' + f.reparto; (grupos[k] = grupos[k] || []).push(f); });
+    Object.keys(grupos).sort().forEach(k => {
+      html += '<div class="grupo">' + esc(k) + '</div>' + lineasProducto(agrupar(grupos[k]));
+    });
+    if (!Object.keys(grupos).length) html += '<p class="empty">Sin entregas para este filtro.</p>';
+  }
+
+  if (arr.length) {
+    html += '<div class="grupo" style="color:var(--brick);border-color:var(--brick)">Arrastrados (no sumar a producción)</div>' +
+      lineasProducto(agrupar(arr), 'opacity:.85;');
+  }
+  $('prodCuerpo').innerHTML = html;
+}
+
+$('prodFecha').addEventListener('change', () => cargarProduccion($('prodFecha').value));
+$('prodZona').addEventListener('change', () => { actualizarRepartos(); pintarProduccion(); });
+$('prodReparto').addEventListener('change', pintarProduccion);
+document.querySelectorAll('.chip[data-vista]').forEach(c => c.addEventListener('click', () => {
+  prodVista = c.dataset.vista;
+  document.querySelectorAll('.chip[data-vista]').forEach(x => x.classList.toggle('on', x === c));
+  pintarProduccion();
+}));
 
 // =====================================================================
 // Arranque
